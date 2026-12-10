@@ -2,7 +2,7 @@
 
 AgriTrend is an academic Python project that analyzes **Philippine monthly agricultural farmgate prices** from **PSA OpenSTAT** and forecasts the next **six months** for each selected commodity.
 
-**Current scope:** data preparation, data cleaning, time-series model experiments, evaluation, and six-month forecasting. The Streamlit dashboard is **not implemented yet**. `app.py` is currently an empty placeholder.
+The Streamlit dashboard shows recorded prices, six monthly estimates, and the model test results for each commodity. It uses the saved datasets so you can open it without running the notebooks.
 
 ## What the system does
 
@@ -21,7 +21,7 @@ The saved project datasets contain **58 commodities** across **seven categories*
 - Git
 - Visual Studio Code with the **Python** and **Jupyter** extensions
 
-> `requirements.txt` contains the packages and versions captured from the development environment, including pandas, numpy, matplotlib, scikit-learn, sktime, Jupyter, and forecasting dependencies. Installing these exact versions is easiest with a similar Python and operating-system environment.
+> `requirements.txt` includes Streamlit and Plotly for the dashboard and the packages used by the forecasting notebooks. Installing these exact versions is easiest with a similar Python and operating-system environment.
 
 ## 1. Clone the repository
 
@@ -47,7 +47,7 @@ If `py -3.13` is unavailable but Python 3.13 is installed and selected, use `pyt
 
 ## 3. Install dependencies
 
-With `(.venv)` visible in the terminal:
+With `(.venv)` visible in the terminal, install the dashboard and notebook dependencies:
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -55,7 +55,25 @@ python -m pip install -r requirements.txt
 
 The first installation may take some time. If a pinned package fails to install, share the exact error with the group rather than changing `requirements.txt` without coordination.
 
-## 4. Open and run the notebooks
+For a dashboard-only demo, the saved CSVs and three direct dependencies are enough. You can use this shorter installation command instead:
+
+```powershell
+python -m pip install pandas==3.1.1 streamlit==1.68.0 plotly==7.2.0
+```
+
+## 4. Launch the dashboard
+
+From the project root in PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Open [the local dashboard](http://localhost:8501) if it does not open automatically. Choose a category, commodity, and historical period in the sidebar. Press Ctrl+C in the terminal to stop the server.
+
+The six forecast months follow the last recorded month for each commodity. The dashboard uses the saved Philippine national farmgate prices and forecasts, which may differ from the prices local buyers offer.
+
+## 5. Open and run the notebooks
 
 In VS Code, open a notebook from the `notebooks/` folder. Click **Select Kernel** at the upper right and choose the Python interpreter inside **`.venv`**.
 
@@ -93,7 +111,7 @@ AgriTrend_Elec4/
 ├── src/
 │   ├── forecasting.py    # Models, training, forecasting helpers
 │   └── evaluation.py     # Splitting, backtesting, model selection metrics
-├── app.py                # Placeholder; not a working dashboard
+├── app.py                # Streamlit dashboard using the saved CSVs
 ├── requirements.txt
 └── .gitignore
 ```
@@ -144,4 +162,4 @@ The **AgriTrend Complete Code & System Study Guide** explains the notebooks and 
 
 ## Data source
 
-Philippine Statistics Authority (PSA), **OpenSTAT**, monthly farmgate price series: https://openstat.psa.gov.ph/
+The seven original CSV exports select **PHILIPPINES** from PSA OpenSTAT tables `2M4AFN01` through `2M4AFN07`. PSA lists pesos per kilogram as the default unit. The exported commodity labels and source notes show no alternate unit for the 58 series included in the dashboard. Each sidebar source link opens the relevant PSA table. [PSA farmgate price tables](https://openstat.psa.gov.ph/Metadata/Prices/Farmgate-Prices)
