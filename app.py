@@ -342,4 +342,3 @@ with st.expander("Data source and forecast limits"):
              "relatively stable. This rule compares two months. Prices can move either way in between.")
     st.write("The estimates use past prices. Weather, crop supply and imports can change actual prices.")
     st.markdown(f"[Philippine Statistics Authority · PSA OpenSTAT]({source_url})")
-    st.caption("AgriTrend · Elective 4 · Pangasinan State University, Urdaneta City Campus")
